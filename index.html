@@ -152,7 +152,7 @@ async function loadSettings(){
    settings=structuredClone(remote);settingsLoaded=true;try{options()}catch(renderError){console.error('Vorschaufehler nach Cloudflare-Laden:',renderError)}
    // Keep the editor synchronized too; do not replace fields during editing.
    if(!$('adminArea').classList.contains('hidden')&&!settingsSaveInProgress)renderAdmin();
-   showPriceState('Preise und Oberflächen wurden aus der zentralen Verwaltung geladen.');
+   showPriceState('zzgl. Versandkosten. Preise und Oberflächen wurden aus der zentralen Verwaltung geladen.');
    $('submit').disabled=false;
   }catch(e){settingsLoaded=false;$('submit').disabled=true;
    $('price').textContent='Preis derzeit nicht verfügbar';
