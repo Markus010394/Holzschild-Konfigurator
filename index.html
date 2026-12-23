@@ -132,8 +132,8 @@ $('inquiry').addEventListener('submit',async ev=>{
   status.className='notice';status.textContent='Die Anfrage wird übermittelt. Bitte diese Seite geöffnet lassen.';
   const result=await new Forminit().submit('edcnaj49du3',payload);
   if(result.error)throw Error(result.error.message||'Forminit hat die Anfrage abgelehnt');
-  status.className='notice';status.textContent='Testanfrage bei Forminit eingereicht. Bitte im Forminit-Dashboard unter Inbox und Files beide Anhänge prüfen.';
-  btn.textContent='Testanfrage übermittelt';
+  status.className='notice';status.textContent='Vielen Dank für deine Anfrage! Wir haben deine Anfrage erhalten und werden uns schnellstmöglich bei dir melden.';
+  btn.textContent='Anfrage übermittelt';
  }catch(e){btn.disabled=false;btn.textContent='Unverbindliche Anfrage senden';status.className='notice';status.textContent='Nicht gesendet: '+e.message;}
 });
 function renderAdmin(){$('base').value=settings.base;$('spruceRate').value=settings.spruce;$('oakRate').value=settings.oak;for(let [id,arr,valueField] of [['surfaceAdmin',settings.surfaces,'extra'],['colorAdmin',settings.colors,'hex']]){let parent=$(id);parent.replaceChildren();arr.forEach((s,i)=>{let row=document.createElement('div');row.className='adminline';let name=document.createElement('input');name.value=s.name;name.oninput=()=>s.name=name.value;let value=document.createElement('input');value.value=s[valueField];value.oninput=()=>{s[valueField]=valueField==='extra'?Number(value.value):value.value;draw()};let del=document.createElement('button');del.textContent='×';del.onclick=()=>{arr.splice(i,1);renderAdmin()};row.append(name,value,del);parent.append(row)})}}
